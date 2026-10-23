@@ -3,11 +3,12 @@
 **Getting started**
 
 *   [Installation (README)](https://github.com/UAMS-Web/statamic-form-settings#installation)
-*   [Walkthrough](Walkthrough)
+*   [Your first form settings](Your-first-form-settings)
 
 **Guides**
 
-*   [Task guide](Task-guide)
+*   [Close a form on a date](Close-a-form-on-a-date)
+*   [Turn a feature off](Turn-a-feature-off)
 
 **Troubleshooting**
 
@@ -15,11 +16,12 @@
 
 **Reference**
 
-*   [Reference](Reference)
+*   [Configuration](Configuration)
+*   [Restriction states](Restriction-states)
 *   [README](https://github.com/UAMS-Web/statamic-form-settings#readme)
 
 **Project**
 
-*   [Project](Project)
+*   [Development](Development)
 *   [Report a problem](https://github.com/UAMS-Web/statamic-form-settings/issues)
 *   [Releases](https://github.com/UAMS-Web/statamic-form-settings/releases)
