@@ -1,6 +1,6 @@
 Written against v0.1.0.
 
-The add-on has one switch per feature, all in `features` of `config/statamic-form-settings.php`. Each defaults to `true`, so installing the add-on changes nothing until a form is configured. Publish the file with `php artisan vendor:publish --tag=statamic-form-settings-config`.
+The add-on has one switch per feature, all in `features` of `config/aether-form-settings.php`. Each defaults to `true`, so installing the add-on changes nothing until a form is configured. Publish the file with `php artisan vendor:publish --tag=aether-form-settings-config`.
 
 | Key | Environment variable | Default | Effect when `false` |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The add-on has one switch per feature, all in `features` of `config/statamic-for
 ## Example
 
 ```php
-// config/statamic-form-settings.php
+// config/aether-form-settings.php
 return [
     'features' => [
         'control_panel' => true,
@@ -27,10 +27,11 @@ With `notifications` on, the add-on points `statamic.forms.send_email_job` at it
 
 ## Control Panel options
 
-Three more keys, at the top level of the same file, adapt the form settings screen to a host.
+Four more keys, at the top level of the same file, adapt the add-on to a host.
 
 | Key | Environment variable | Default | Effect |
 | --- | --- | --- | --- |
 | `confirmation_page_collections` | none | `['pages']` | The collections the confirmation page pickers offer. An empty list falls back to `pages`. |
 | `article_bard_extra_buttons` | none | `[]` | Buttons added to the Article Bard field's toolbar after the heading buttons, for a button from another package such as `bts_attributes`. |
-| `quiz_scoring` | `FORM_SETTINGS_QUIZ_SCORING` | `false` | Turn on when the host scores quizzes and supplies the `quiz` and `survey` merge tags. On, the Quiz Settings section appears and the notification email help lists those tags. |
+| `quiz_scoring` | `FORM_SETTINGS_QUIZ_SCORING` | `true` | Quiz and survey scoring. On, the `quiz` and `survey` tags render a submission's results, the Quiz Settings section appears and the notification email help lists those tags. Off, the tags render nothing and the section and help are absent; the `quiz` and `likert_scale` fieldtypes still render on public forms. A missing key counts as on. |
+| `quiz_tags_in_user_content` | `FORM_SETTINGS_QUIZ_TAGS_IN_USER_CONTENT` | `true` | While quiz scoring is on, adds `quiz`, `quiz:*`, `survey` and `survey:*` to `statamic.antlers.allowedContentTags` after the host's entries, so the tags resolve in confirmation messages and notification emails. Off, the host's allowlist is left exactly as it is. |
